@@ -1,0 +1,422 @@
+.sr-only {
+    clip-path: inset(100%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    margin: -1px;
+    left: 0;
+}
+
+.jsbs {
+    --color-frame: #000;
+    --color-jsbs-focus: hsla(200, 80%, 50%, 0.9);
+    --color-jsbs-bg: #000;
+    --color-icon: #fff;
+    --color-jsbs-backdrop: rgba(0, 0, 0, 0.5);
+    border-sizing: border-box;
+}
+
+.jsbs-frame-inactive {
+    visibility: hidden;
+    z-index: -1
+}
+
+
+/* hide stream notes */
+html.jsbs-capturing,
+.jsbs-capturing body,
+html.jsbs-active,
+.jsbs-active body {
+
+    //overflow: hidden;
+    //height: 100%;
+    * {
+        cursor: none;
+    }
+
+    .jsbs {
+        display: none;
+    }
+}
+
+
+.jsbs-frame-wrap {
+
+    inset: 0;
+    z-index: 9999;
+    width: 50%;
+    height: 50%;
+    position: absolute;
+    left: 25%;
+    top: 25%;
+    //background-color:#fff;
+    cursor: all-scroll;
+
+    box-shadow: 0 0 0 9999px var(--color-jsbs-backdrop);
+
+}
+
+// handles
+.jsbs-handle {
+    width: 2em;
+    height: 2em;
+    background: transparent;
+    position: absolute;
+    border: 10px solid var(--color-frame);
+}
+
+.jsbs-handle {}
+
+.jsbs-handle-tl {
+    top: 0;
+    left: 0;
+    border-style: solid none none solid;
+    cursor: nwse-resize;
+    margin: -1em 0 0 -1em;
+
+}
+
+.jsbs-handle-tr {
+    //left:inherit;
+    top: 0;
+    right: 0;
+    border-style: solid solid none none;
+    cursor: nesw-resize;
+    margin: -1em -1em 0 0;
+
+
+}
+
+.jsbs-handle-br {
+    //left:inherit;
+    //top:inherit;
+    right: 0;
+    bottom: 0;
+    border-style: none solid solid none;
+    cursor: nwse-resize;
+    margin: 0 -1em -1em 0;
+
+}
+
+.jsbs-handle-bl {
+    //top:inherit;
+    left: 0;
+    bottom: 0;
+    border-style: none none solid solid;
+
+    margin: 0 0 -1em -1em;
+
+
+    cursor: nesw-resize;
+}
+
+
+.jsbs-handle-tm {
+    top: 0%;
+    left: 50%;
+    border-style: solid none none none;
+    margin: -1em 0 0 -1em;
+    cursor: ns-resize;
+}
+
+
+.jsbs-handle-rm {
+    top: 50%;
+    right: 0;
+    border-style: none solid none none;
+    margin: -1em -1em 0 0;
+
+    cursor: ew-resize;
+
+}
+
+.jsbs-handle-bm {
+    bottom: 0%;
+    left: 50%;
+    border-style: none none solid none;
+    margin: 0 0 -1em -1em;
+    cursor: ns-resize;
+}
+
+
+.jsbs-handle-lm {
+    top: 50%;
+    border-style: none none none solid;
+    margin: -1em 0 0 -1em;
+    cursor: ew-resize;
+
+}
+
+.jsbs-handle {
+    border-color: transparent
+}
+
+// hide preview and svg frame
+.jsbs-capturing {
+
+    .jsbs-svg-frame,
+    .jsbsPics {
+        display: none;
+    }
+}
+
+.jsbs-svg-frame {
+
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+
+    rect {
+        fill: none;
+        stroke: var(--color-jsbs-focus, #000);
+    }
+
+    circle {
+        fill: var(--color-jsbs-focus, #000);
+        r: 4px;
+
+    }
+
+}
+
+
+
+
+.jsbs-footer {
+    position: absolute;
+    display: flex;
+    width: 20ch;
+    font-size: 24px;
+    bottom: -2em;
+    align-items: center;
+    flex-wrap: wrap;
+    cursor: auto;
+    user-select: none;
+    right: 0;
+    justify-content: flex-end;
+}
+
+.jsbs-size-indicator {
+    font-family: monospace;
+    font-size: 0.7em;
+    color: #fff;
+    text-shadow: 0px 0px 4px rgb(0, 0, 0);
+    padding-left: 0.3em;
+    position: absolute;
+    width: 100%;
+    top: -2em;
+    text-align: right;
+    width: max-content;
+    right: 0;
+}
+
+
+
+
+
+.jsbs-nav {
+    margin-left: auto;
+}
+
+.jsbs-btn {
+    font-size: 1em;
+    background: none;
+    background: var(--color-jsbs-bg);
+    border: none;
+    outline: none;
+    cursor: pointer;
+    border-radius: 50%;
+    line-height: 1.5em;
+    width: 1.3em;
+    height: 1.3em;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0em;
+
+    &:hover {
+        background-color: var(--color-jsbs-focus);
+        --color-icon: #fff;
+    }
+}
+
+.jsbs-img-wrap {
+    position: relative;
+}
+
+.jsbs_pic {
+    position: relative;
+    inset: 0;
+    height: 100%;
+}
+
+.jsbs-img-btn-wrap {
+    font-size: 1em;
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.2em;
+}
+
+
+
+
+.icn-svg {
+    color: var(--color-icon);
+    display: inline-block;
+    overflow: visible;
+    font-size: 1em;
+    line-height: 1;
+    height: 1em;
+    width: auto;
+    stroke: currentColor;
+    stroke-width: 2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    position: relative;
+    pointer-events: none;
+    transform: none;
+}
+
+
+/**
+* visible
+* capture btns
+*/
+.jsbs-nav-second {
+    position: fixed;
+    z-index: 9999;
+}
+
+
+.jsbs-nav-second {
+
+    //--color-icon: #000;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    display: none;
+
+    label,
+    .icn-wrp {
+        line-height: 1em;
+    }
+}
+
+
+// toggle visibility
+body:has(.jsbs-frame-inactive) {
+    .jsbs-nav-second {
+        display: flex;
+    }
+}
+
+
+
+.jsbsPics {
+    display: flex;
+    padding: 1em;
+    gap: 1em;
+    //position: fixed;
+    //background: rgba(0, 0, 0, 0.5);
+    height: 0;
+    height: 100;
+    transition: 0.3s height;
+    width: 100%;
+    overflow-y: hidden;
+    overflow-x: auto;
+}
+
+.jsbs_pic {
+    outline: 1px solid #fff
+}
+
+
+
+
+.jsbs-nav-btn-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    align-items: center;
+    width: 2em;
+    justify-content: flex-end;
+}
+
+
+
+.jsbs-nav-second:has(input:checked) {
+    background-color: rgba(0, 0, 0, 0.6);
+    --color-icon: #fff;
+
+    .jsbsPics {
+        height: 120px;
+    }
+}
+
+// debug
+/*
+.jsbs-nav-second {
+    background-color: rgba(0, 0, 0, 0.6);
+    --color-icon: #fff;
+
+    .jsbsPics {
+        height: 120px;
+    }
+}
+*/
+
+
+.jsbs-nav-second {
+    .icn-svg {
+        transform: scale(0.9) translateY(0em);
+    }
+}
+
+
+
+.input-show-captures {
+    padding: 0;
+
+    .icn-svg {
+        transform: scale(0.9) translateY(0.1em);
+    }
+}
+
+
+.jsbs-feedback {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    width: max-content;
+    background: rgba(0, 0, 0, 0.5);
+    transform: translateX(-50%);
+    border-radius: 1em;
+    color: #fff;
+    font-size: 1.5rem;
+    font-family: 'Open Sans', 'SegoeUI', sans-serif;
+    padding: 0.5em;
+    box-shadow: 1px 1px 4px 4px rgba(0, 0, 0, 0.5);
+    user-select: none;
+    z-index: 99999;
+    opacity: 1;
+    transition: 0.3s opacity;
+}
+
+.jsbs-feedback-inactive {
+    display: none;
+    opacity: 0;
+}
