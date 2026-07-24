@@ -472,7 +472,7 @@
                 case 'open':
                     // show frame UI
                     frame.classList.remove('jsbs-frame-inactive');
-                    alert('open');
+
                     snapToView(frame);
                     break;
 
